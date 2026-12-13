@@ -18,11 +18,17 @@ REVIEW = (
 )
 
 
-def main() -> None:
+def validated_review() -> str:
+    """Return the review after checking it against the gate's caps."""
     text = REVIEW.strip()
     assert "\n" not in text, "review must be a single line"
     assert 1 <= len(text) <= MAX_CHARS, f"review is {len(text)} chars, must be 1-199"
     assert text == text.encode("utf-8").decode("utf-8")
+    return text
+
+
+def main() -> None:
+    text = validated_review()
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(text)
